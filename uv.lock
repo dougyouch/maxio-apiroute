@@ -27,14 +27,14 @@ wheels = [
 
 [[package]]
 name = "apiroute"
-version = "2.6.1"
+version = "2.7.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/76/e6/a2bd43a47d975d6575a311edbe043b784c026e1512640884875d46356ee7/apiroute-2.6.1.tar.gz", hash = "sha256:fc19e6b206eee6f69ddfb4f2892f88efd62b98901015dd8c33b82c640d195804", size = 410495, upload-time = "2026-10-29T00:56:56.054Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/30/a5/494200b78afca3de73cd769f611a183396f2a21c3404b2c223c779227bcd/apiroute-2.7.1.tar.gz", hash = "sha256:34eb17cc60a34d8da09f265ce70214c0bf351de0b994892e3ae45ce5e6c54c53", size = 412609, upload-time = "2026-10-30T03:05:00.059Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3b/5b/bc525abf84f8f188f84084b89556de2b79231a7ee66766ab300b9a199c82/apiroute-2.6.1-py3-none-any.whl", hash = "sha256:d19700f42751adae95e9248053d370ab748d2bf540cf5bce68d4b3fc7cbe94cc", size = 214065, upload-time = "2026-10-29T00:56:54.62Z" },
+    { url = "https://files.pythonhosted.org/packages/68/2e/c95685135267bf42b2daeab84c1d9cdb4651c19a3871ccb84b0d626d4ece/apiroute-2.7.1-py3-none-any.whl", hash = "sha256:7eccbfba52ffe02a56b1393a7292636f1d1bbc0cb7f80772306166032cfa5b30", size = 215006, upload-time = "2026-10-30T03:04:58.362Z" },
 ]
 
 [package.optional-dependencies]
