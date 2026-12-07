@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.0](https://github.com/dougyouch/maxio-apiroute/compare/v0.1.3...v0.2.0) (2026-12-07)
+
+### Features
+
+- feat(specs): update the client from Maxio's latest API spec (bc035c8)
+
 ## [0.1.3](https://github.com/dougyouch/maxio-apiroute/compare/v0.1.2...v0.1.3) (2026-11-09)
 
 ### Fixes
