@@ -9,6 +9,9 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict
 
 from ....models.schemas.price import Price
+from ....models.schemas.subscription_component_custom_price_segment import (
+    SubscriptionComponentCustomPriceSegment,
+)
 
 __all__ = ["SubscriptionComponentsActivateEventBasedComponentRequestCustomPrice"]
 
@@ -34,8 +37,9 @@ class SubscriptionComponentsActivateEventBasedComponentRequestCustomPrice(BaseMo
     # customer price.
     list_price_point_id: int | None = None
 
-    # When true, list price calculations will continue to use the default price point even when
-    # a `custom_price` is supplied.
+    # (Optional) When list vs sales pricing is enabled and `list_price_point_id` is omitted, the
+    # component's default price point is used as the list price unless this is `false`. Defaults
+    # to `true`.
     use_default_list_price: bool | None = None
 
     # On/off components only need one price bracket starting at 1.
@@ -53,3 +57,8 @@ class SubscriptionComponentsActivateEventBasedComponentRequestCustomPrice(BaseMo
     # which rollover amounts expire.
     expiration_interval: int | None = None
     expiration_interval_unit: Any = None
+
+    # Applicable only to segmented event-based components on sites using Maxio Metering. Per-
+    # segment rates for the component: each entry sets the pricing scheme and prices for one
+    # segment of the component's meter, identified by its property values. Accepted only by
+    segments: list[SubscriptionComponentCustomPriceSegment] | None = None

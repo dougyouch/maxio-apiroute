@@ -23,6 +23,7 @@ class SubscriptionComponentsSection(Section):
     """
 
     compile_routes = "lazy"
+    query_format = "nested"
     inherit = ("headers", "query_params", "retries", "timeout")
 
     models: SubscriptionComponentsModels = lazy(".models.client", "SubscriptionComponentsModels")

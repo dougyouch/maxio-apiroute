@@ -52,3 +52,12 @@ class CreateSubscriptionCustomPrice(BaseModel):
 
     # (Optional)
     tax_included: bool | None = None
+
+    # (Optional) The ID of a catalog price point of the same product to use as the list price.
+    # Ignored unless list vs sales pricing is enabled for the site.
+    list_price_point_id: int | None = None
+
+    # (Optional) When list vs sales pricing is enabled and `list_price_point_id` is omitted, the
+    # product's default price point is used as the list price unless this is `false`. Defaults
+    # to `true`.
+    use_default_list_price: bool | None = None

@@ -52,6 +52,10 @@ class SubscriptionComponent(BaseModel):
     historic_usages: list[HistoricUsage] | None = None
     display_on_hosted_page: bool | None = None
 
+    # The ID of the catalog price point used as the list price for this component's custom
+    # price. Returned only when list vs sales pricing is enabled for the site.
+    list_price_point_id: int | None = None
+
     # The numerical interval. e.g., an interval of '30' coupled with an interval_unit of day
     # would mean this component price point would renew every 30 days. This property is only
     # available for sites with Multifrequency enabled.

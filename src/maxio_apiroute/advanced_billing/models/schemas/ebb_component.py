@@ -58,8 +58,20 @@ class EBBComponent(BaseModel):
     # date range should show for the component on generated invoices.
     hide_date_range_on_invoice: bool | None = None
 
-    # The ID of an event based billing metric that will be attached to this component.
-    event_based_billing_metric_id: int
+    # ID of a site-owned metric. Required to create a component with legacy Events Based
+    # Billing. During migration, a meter linked to the metric is attached automatically when
+    # present. Sites using Maxio Metering ignore this input; provide metering_meter_id or
+    event_based_billing_metric_id: int | None = None
+
+    # ID of a merchant-owned Maxio Metering meter. To create a component with Maxio Metering,
+    # provide this ID or metering_formula, but not both. Meter IDs and legacy metric IDs
+    # identify different resources. Sites using Events Based Billing ignore this input and
+    metering_meter_id: int | None = None
+
+    # An Advanced Formula using Maxio Metering meters available to the site. To create a
+    # component with Maxio Metering, provide a non-blank formula or metering_meter_id, but not
+    # both. Sites using Events Based Billing ignore this input and require
+    metering_formula: str | None = None
 
     # The numerical interval. i.e., an interval of ‘30’ coupled with an interval_unit of day
     # would mean this component's default price point would renew every 30 days. This property

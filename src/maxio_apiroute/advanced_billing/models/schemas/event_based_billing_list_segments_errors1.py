@@ -6,11 +6,13 @@ from __future__ import annotations
 
 from pydantic import BaseModel, ConfigDict
 
-from .errors1 import Errors1
+from .event_based_billing_list_segments_errors1_errors import (
+    EventBasedBillingListSegmentsErrors1Errors,
+)
 
 __all__ = ["EventBasedBillingListSegmentsErrors1"]
 
 
 class EventBasedBillingListSegmentsErrors1(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
-    errors: Errors1 | None = None
+    errors: EventBasedBillingListSegmentsErrors1Errors | None = None

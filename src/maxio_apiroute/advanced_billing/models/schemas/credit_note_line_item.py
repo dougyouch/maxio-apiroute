@@ -81,6 +81,15 @@ class CreditNoteLineItem(BaseModel):
     # The price point ID of the component being credited. Will be `nil` for non-component
     # credits.
     price_point_id: int | None = None
+
+    # The unit price from the list price point, in decimal format
+    list_unit_price: str | None = None
+
+    # The total amount for the line item at the list price, in decimal format
+    list_total_amount: str | None = None
+
+    # The ID of the list price point this line item's sales price is compared against
+    list_price_point_id: int | None = None
     billing_schedule_item_id: int | None = None
     custom_item: bool | None = None
 

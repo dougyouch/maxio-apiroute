@@ -10,5 +10,8 @@ __all__ = ["Errors"]
 
 
 class Errors(BaseModel):
+    """Validation error details for listing segments."""
+
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
-    price_point: list[str]
+    per_page: list[str] | None = None
+    price_point: list[str] | None = None

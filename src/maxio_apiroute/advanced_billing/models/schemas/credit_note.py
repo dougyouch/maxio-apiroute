@@ -40,11 +40,12 @@ class CreditNote(BaseModel):
 
     # A unique, identifying string that appears on the credit note and in places it is
     # referenced. While the UID is long and not appropriate to show to customers, the number is
-    # usually shorter and consumable by the customer and the merchant alike.
+    # usually shorter and consumable by the customer and the merchant alike. A saved credit note
     number: str | None = None
 
     # A monotonically increasing number assigned to credit notes as they are created. This
-    # number is unique within a site and can be used to sort and order credit notes.
+    # number is unique within a site and can be used to sort and order credit notes. A saved
+    # credit note always has a sequence number. The value is `null` only in `refund_invoice`
     sequence_number: int | None = None
 
     # Date the credit note was issued to the customer. This is the date that the credit was made

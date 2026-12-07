@@ -33,6 +33,21 @@ class UpdateComponent(BaseModel):
     display_on_hosted_page: bool | None = None
     upgrade_charge: Any = None
 
+    # For components using legacy Events Based Billing, changes the attached site-owned metric.
+    # An unchanged metric ID does not change the source. Sites using Maxio Metering ignore this
+    # input. This ID does not identify a Maxio Metering meter.
+    event_based_billing_metric_id: int | None = None
+
+    # For components using Maxio Metering, changes the attached merchant-owned meter. Do not
+    # supply together with a non-blank metering_formula. Ignored for components using legacy
+    # Events Based Billing; not applicable to other component kinds.
+    metering_meter_id: int | None = None
+
+    # For components using Maxio Metering, sets an Advanced Formula using meters available to
+    # the site. Supply a non-blank formula; do not supply together with metering_meter_id.
+    # Ignored for components using legacy Events Based Billing; not applicable to other
+    metering_formula: str | None = None
+
     # (Optional) Custom UNSPSC commodity code for Level 3/CEDP payment data. When set, this
     # value is sent as the commodity code on invoice line items for this component instead of
     # the default derived from item_category.

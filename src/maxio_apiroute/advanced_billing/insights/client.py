@@ -20,6 +20,7 @@ class InsightsSection(Section):
     """
 
     compile_routes = "lazy"
+    query_format = "nested"
     inherit = ("headers", "query_params", "retries", "timeout")
 
     models: InsightsModels = lazy(".models.client", "InsightsModels")

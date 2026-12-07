@@ -116,6 +116,14 @@ class Product(BaseModel):
     product_price_point_id: int | None = None
     product_price_point_handle: str | None = None
 
+    # The ID of the catalog price point used as the list price for the subscription's custom
+    # product price. Returned only when list vs sales pricing is enabled for the site.
+    product_price_point_list_price_point_id: int | None = None
+
+    # The handle of the catalog price point used as the list price for the subscription's custom
+    # product price. Returned only when list vs sales pricing is enabled for the site.
+    product_price_point_list_price_point_handle: str | None = None
+
     # (Optional) Custom UNSPSC commodity code for Level 3/CEDP payment data. When set, this
     # value is sent as the commodity code on invoice line items for this product instead of the
     # default derived from item_category.

@@ -15,8 +15,8 @@ __all__ = ["SubscriptionGroupSignupError"]
 class SubscriptionGroupSignupError(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # Object that as key have subscription position in request subscriptions array and as value
-    # subscription errors object.
+    # Subscription errors keyed by the subscription's `reference` from the request, or by its
+    # zero-based position in the `subscriptions` array when it has no reference.
     subscriptions: dict[str, SubscriptionGroupSubscriptionError] | None = None
     payer_reference: str | None = None
     payer: PayerError | None = None

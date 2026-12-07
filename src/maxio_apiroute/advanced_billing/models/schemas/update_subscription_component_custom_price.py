@@ -15,20 +15,8 @@ __all__ = ["UpdateSubscriptionComponentCustomPrice"]
 
 
 class UpdateSubscriptionComponentCustomPrice(BaseModel):
-    """Create or update custom pricing unique to the subscription, used in place of
-    `price_point_id`. Accepts every attribute of a component custom price, plus `segments`
-    for setting per-segment rates on an event-based component.
-
-    Segment-level custom pricing requires a site on Maxio Metering and an event-based
-    component whose meter has segmenting properties. The override takes effect as soon as
-    the request succeeds and prices all of the current billing period's usage at the new
-    rates, including usage recorded before the request. There is no option to schedule the
-    change for a later date.
-
-    To read the segment rates back, take the `price_point_id` of the subscription's
-    component (for example, from [Read Subscription
-    Component]($e/Subscription%20Components/readSubscriptionComponent)) and call `GET
-    /components/{component_id}/price_points/{price_point_id}/segments.json`.
+    """Create or update custom pricing unique to the subscription. Used in place of
+    `price_point_id`.
     """
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
@@ -47,8 +35,9 @@ class UpdateSubscriptionComponentCustomPrice(BaseModel):
     # customer price.
     list_price_point_id: int | None = None
 
-    # When true, list price calculations will continue to use the default price point even when
-    # a `custom_price` is supplied.
+    # (Optional) When list vs sales pricing is enabled and `list_price_point_id` is omitted, the
+    # component's default price point is used as the list price unless this is `false`. Defaults
+    # to `true`.
     use_default_list_price: bool | None = None
 
     # On/off components only need one price bracket starting at 1.
@@ -67,7 +56,7 @@ class UpdateSubscriptionComponentCustomPrice(BaseModel):
     expiration_interval: int | None = None
     expiration_interval_unit: Any = None
 
-    # Per-segment rates for an event-based component. Each entry sets the pricing scheme and
-    # prices for one segment, identified by its property values. Accepted by Create Subscription
-    # and Update Subscription, which save the segment rates. Preview Subscription and the signup
+    # Applicable only to segmented event-based components on sites using Maxio Metering. Per-
+    # segment rates for the component: each entry sets the pricing scheme and prices for one
+    # segment of the component's meter, identified by its property values. Accepted only by
     segments: list[SubscriptionComponentCustomPriceSegment] | None = None

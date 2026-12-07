@@ -40,6 +40,22 @@ class Site(BaseModel):
     # Whether the auto-renewals feature is enabled for this site.
     auto_renewals_enabled: bool | None = None
 
+    # Indicates whether the site has list vs sales pricing enabled.
+    list_pricing_enabled: bool | None = None
+
+    # Indicates whether the site allows subscriptions without a plan.
+    planless_subscriptions_enabled: bool | None = None
+
     # Whether the Billing Portal is enabled for this site.
     portal_enabled: bool | None = None
     test: bool | None = None
+
+    # Whether Entitlements is enabled for this site.
+    entitlements_enabled: bool | None = None
+
+    # Whether Wallets is enabled for this site.
+    wallets_enabled: bool | None = None
+
+    # Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is
+    # empty if no supported payment type is available.
+    accepted_payment_types: list[str] | None = None

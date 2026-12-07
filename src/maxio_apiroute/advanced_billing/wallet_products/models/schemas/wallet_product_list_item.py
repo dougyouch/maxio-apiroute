@@ -109,9 +109,15 @@ class WalletProductListItem(BaseModel):
     # E.g. Internal ID or SKU Number
     accounting_code: str | None = None
 
-    # (Only for Event Based Components) This is an ID of a metric attached to the component.
-    # This metric is used to bill upon collected events.
+    # The ID of an attached metric from legacy Events Based Billing. Omitted if no metric is
+    # attached. If the metric is linked to a Maxio Metering meter, the response can include both
+    # event_based_billing_metric_id and metering_meter_id.
     event_based_billing_metric_id: int | None = None
+
+    # The ID of an attached single Maxio Metering meter. Omitted if no single meter is attached,
+    # including when the component uses only an Advanced Formula. If a legacy Events Based
+    # Billing metric is linked to the meter, the response can include both metering_meter_id and
+    metering_meter_id: int | None = None
 
     # The numerical interval. e.g., an interval of ‘30’ coupled with an interval_unit of day
     # would mean this component’s default price point would renew every 30 days. This property

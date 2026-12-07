@@ -94,6 +94,23 @@ class InvoiceLineItem(BaseModel):
 
     # The price point ID of the line item's product
     product_price_point_id: int | None = None
+
+    # The unit price from the list price point, in decimal format. Returned only when list vs
+    # sales pricing is enabled for the site.
+    list_unit_price: str | None = None
+
+    # The total amount for the line item at the list price, in decimal format
+    list_total_amount: str | None = None
+
+    # The difference between the list total and the sales total, in decimal format
+    list_discount_amount: str | None = None
+
+    # The list discount as a fraction of the list total, in decimal format. For example,
+    # `"0.25"` is a 25% discount.
+    list_discount_rate: str | None = None
+
+    # The ID of the list price point this line item's sales price is compared against
+    list_price_point_id: int | None = None
     custom_item: bool | None = None
     kind: str | None = None
 

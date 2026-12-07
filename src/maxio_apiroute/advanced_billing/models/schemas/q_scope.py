@@ -16,4 +16,5 @@ QScope = Literal[
     "organization",
     "customer_reference",
     "subscription_reference",
+    "last_four",
 ]

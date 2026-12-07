@@ -13,6 +13,7 @@ class SubscriptionGroupSubscriptionError(BaseModel):
     """Object which contains subscription errors."""
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
+    customer: list[str] | None = None
     product: list[str] | None = None
     product_price_point_id: list[str] | None = None
     payment_profile: list[str] | None = None

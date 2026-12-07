@@ -25,6 +25,7 @@ class SubscriptionInvoiceAccountSection(Section):
     """
 
     compile_routes = "lazy"
+    query_format = "nested"
     inherit = ("headers", "query_params", "retries", "timeout")
 
     models: SubscriptionInvoiceAccountModels = lazy(

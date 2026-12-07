@@ -40,6 +40,15 @@ class SubscriptionGroupSignupItem(BaseModel):
     # The reference value (provided by your app) for the subscription itself.
     reference: str | None = None
 
+    # (Optional) The ID of the customer the subscription belongs to. The customer must be the
+    # payer or a customer below the payer in the customer hierarchy. If you omit both
+    # `customer_id` and `customer_reference`, the subscription belongs to the payer.
+    customer_id: int | None = None
+
+    # (Optional) The reference of the customer the subscription belongs to, matched case-
+    # insensitively. Use in place of `customer_id`. If you pass both, `customer_id` is used.
+    customer_reference: str | None = None
+
     # One of the subscriptions must be marked as primary in the group.
     primary: bool | None = None
 

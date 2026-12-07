@@ -8,7 +8,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
-from .hybrid_component_price_point_item import HybridComponentPricePointItem
+from .component_price_point_item import ComponentPricePointItem
 from .price import Price
 from .quantity_based_component_secondary_pricing import QuantityBasedComponentSecondaryPricing
 
@@ -47,7 +47,7 @@ class QuantityBasedComponent(BaseModel):
     secondary_pricing: QuantityBasedComponentSecondaryPricing | None = None
     upgrade_charge: Any = None
     downgrade_credit: Any = None
-    price_points: list[HybridComponentPricePointItem] | None = None
+    price_points: list[ComponentPricePointItem] | None = None
 
     # The amount the customer will be charged per unit when the pricing scheme is “per_unit”.
     # For On/Off Components, this is the amount that the customer will be charged when they turn

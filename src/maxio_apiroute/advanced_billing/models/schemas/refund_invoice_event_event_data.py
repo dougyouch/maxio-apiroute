@@ -18,7 +18,9 @@ class RefundInvoiceEventEventData(BaseModel):
 
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
 
-    # If true, credit was created and applied it to the invoice.
+    # If true, credit was created and applied it to the invoice. If false, no credit note was
+    # created. `credit_note_attributes` is still present, but its `number` and `sequence_number`
+    # are `null`.
     apply_credit: bool
     consolidation_level: Any = None
     credit_note_attributes: CreditNote

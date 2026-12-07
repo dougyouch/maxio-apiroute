@@ -129,3 +129,16 @@ class Customer(BaseModel):
     # Theme. This customer-level Branding Theme is used when a subscription does not have its
     # own subscription-level Branding Theme. Available only when Branding Themes are enabled for
     branding_theme_id: int | None = None
+
+    # The kind of electronic address held by the customer, such as `ovt_fi` or
+    # `addressing_line_fr`. Returned as `null` when the customer has no electronic address.
+    electronic_address_kind: str | None = None
+
+    # The customer's electronic address identifier value. Returned as `null` when the customer
+    # has no electronic address.
+    electronic_address_value: str | None = None
+
+    # The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`.
+    # Returned as `null` when no mode is set. This field is omitted on sites without invoice-
+    # centric billing.
+    autopay_enrollment: str | None = None

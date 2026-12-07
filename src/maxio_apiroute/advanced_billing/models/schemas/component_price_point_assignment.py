@@ -11,5 +11,9 @@ __all__ = ["ComponentPricePointAssignment"]
 
 class ComponentPricePointAssignment(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
-    component_id: int | None = None
+
+    # The component to update. Pass the component ID as an integer, or the component handle as a
+    # string with the `handle:` prefix, for example `handle:my-component`. The response returns
+    # the value in the same form that you sent.
+    component_id: int | str | None = None
     price_point: str | int | None = None

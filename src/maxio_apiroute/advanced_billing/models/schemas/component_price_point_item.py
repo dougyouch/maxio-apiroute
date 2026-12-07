@@ -8,6 +8,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
+from .component_price_point_item_secondary_pricing import ComponentPricePointItemSecondaryPricing
 from .price import Price
 
 __all__ = ["ComponentPricePointItem"]
@@ -25,3 +26,4 @@ class ComponentPricePointItem(BaseModel):
     interval: int | None = None
     interval_unit: Any = None
     prices: list[Price] | None = None
+    secondary_pricing: ComponentPricePointItemSecondaryPricing | None = None

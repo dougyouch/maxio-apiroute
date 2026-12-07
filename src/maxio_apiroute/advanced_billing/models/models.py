@@ -128,6 +128,9 @@ if TYPE_CHECKING:
     from .schemas.component_price_point_error1 import ComponentPricePointError1
     from .schemas.component_price_point_error_item import ComponentPricePointErrorItem
     from .schemas.component_price_point_item import ComponentPricePointItem
+    from .schemas.component_price_point_item_secondary_pricing import (
+        ComponentPricePointItemSecondaryPricing,
+    )
     from .schemas.component_price_pointsresponse import ComponentPricePointsresponse
     from .schemas.compounding_strategy import CompoundingStrategy
     from .schemas.consolidated_invoice import ConsolidatedInvoice
@@ -322,21 +325,18 @@ if TYPE_CHECKING:
     from .schemas.error_list_response1 import ErrorListResponse1
     from .schemas.error_string_map_response1 import ErrorStringMapResponse1
     from .schemas.errors import Errors
-    from .schemas.errors1 import Errors1
     from .schemas.event_based_billing_list_segments_errors1 import (
         EventBasedBillingListSegmentsErrors1,
     )
-    from .schemas.event_based_billing_segment import EventBasedBillingSegment
-    from .schemas.event_based_billing_segment_error import EventBasedBillingSegmentError
-    from .schemas.event_based_billing_segment_errors import EventBasedBillingSegmentErrors
-    from .schemas.event_based_billing_segment_single_error import (
-        EventBasedBillingSegmentSingleError,
+    from .schemas.event_based_billing_list_segments_errors1_errors import (
+        EventBasedBillingListSegmentsErrors1Errors,
     )
-    from .schemas.event_based_billing_segment_write_error_response import (
-        EventBasedBillingSegmentWriteErrorResponse,
+    from .schemas.event_based_billing_segment1 import EventBasedBillingSegment1
+    from .schemas.event_based_billing_segment_error_details import (
+        EventBasedBillingSegmentErrorDetails,
     )
-    from .schemas.event_based_billing_segment_write_error_response_errors import (
-        EventBasedBillingSegmentWriteErrorResponseErrors,
+    from .schemas.event_based_billing_segment_write_error_response1 import (
+        EventBasedBillingSegmentWriteErrorResponse1,
     )
     from .schemas.expiration_interval_unit import ExpirationIntervalUnit
     from .schemas.failed_payment_action import FailedPaymentAction
@@ -367,10 +367,6 @@ if TYPE_CHECKING:
     from .schemas.group_target import GroupTarget
     from .schemas.group_target_type import GroupTargetType
     from .schemas.group_type import GroupType
-    from .schemas.hybrid_component_price_point_item import HybridComponentPricePointItem
-    from .schemas.hybrid_component_price_point_item_secondary_pricing import (
-        HybridComponentPricePointItemSecondaryPricing,
-    )
     from .schemas.include_not_null import IncludeNotNull
     from .schemas.include_null_or_not_null import IncludeNullOrNotNull
     from .schemas.include_option import IncludeOption
@@ -645,7 +641,9 @@ if TYPE_CHECKING:
     from .schemas.scheduled_renewal_product_price_point import ScheduledRenewalProductPricePoint
     from .schemas.scheduled_renewal_update_request import ScheduledRenewalUpdateRequest
     from .schemas.secondary_pricing import SecondaryPricing
-    from .schemas.segment_price_point_errors import SegmentPricePointErrors
+    from .schemas.segment_price_point_error_details import SegmentPricePointErrorDetails
+    from .schemas.segment_price_point_errors1 import SegmentPricePointErrors1
+    from .schemas.segment_price_point_errors1_errors import SegmentPricePointErrors1Errors
     from .schemas.send_email import SendEmail
     from .schemas.send_invoice_request import SendInvoiceRequest
     from .schemas.service_credit import ServiceCredit
@@ -673,7 +671,6 @@ if TYPE_CHECKING:
     from .schemas.subscription_component_allocation_error_item import (
         SubscriptionComponentAllocationErrorItem,
     )
-    from .schemas.subscription_component_custom_price import SubscriptionComponentCustomPrice
     from .schemas.subscription_component_custom_price_segment import (
         SubscriptionComponentCustomPriceSegment,
     )
@@ -932,6 +929,7 @@ __all__ = [
     "ComponentPricePointError1",
     "ComponentPricePointErrorItem",
     "ComponentPricePointItem",
+    "ComponentPricePointItemSecondaryPricing",
     "ComponentPricePointsresponse",
     "CompoundingStrategy",
     "ConsolidatedInvoice",
@@ -1092,14 +1090,11 @@ __all__ = [
     "ErrorListResponse1",
     "ErrorStringMapResponse1",
     "Errors",
-    "Errors1",
     "EventBasedBillingListSegmentsErrors1",
-    "EventBasedBillingSegment",
-    "EventBasedBillingSegmentError",
-    "EventBasedBillingSegmentErrors",
-    "EventBasedBillingSegmentSingleError",
-    "EventBasedBillingSegmentWriteErrorResponse",
-    "EventBasedBillingSegmentWriteErrorResponseErrors",
+    "EventBasedBillingListSegmentsErrors1Errors",
+    "EventBasedBillingSegment1",
+    "EventBasedBillingSegmentErrorDetails",
+    "EventBasedBillingSegmentWriteErrorResponse1",
     "ExpirationIntervalUnit",
     "FailedPaymentAction",
     "FailedPaymentEvent",
@@ -1129,8 +1124,6 @@ __all__ = [
     "GroupTarget",
     "GroupTargetType",
     "GroupType",
-    "HybridComponentPricePointItem",
-    "HybridComponentPricePointItemSecondaryPricing",
     "IncludeNotNull",
     "IncludeNullOrNotNull",
     "IncludeOption",
@@ -1367,7 +1360,9 @@ __all__ = [
     "ScheduledRenewalProductPricePoint",
     "ScheduledRenewalUpdateRequest",
     "SecondaryPricing",
-    "SegmentPricePointErrors",
+    "SegmentPricePointErrorDetails",
+    "SegmentPricePointErrors1",
+    "SegmentPricePointErrors1Errors",
     "SendEmail",
     "SendInvoiceRequest",
     "ServiceCredit",
@@ -1391,7 +1386,6 @@ __all__ = [
     "SubscriptionAddCouponError1",
     "SubscriptionComponentAllocationError1",
     "SubscriptionComponentAllocationErrorItem",
-    "SubscriptionComponentCustomPrice",
     "SubscriptionComponentCustomPriceSegment",
     "SubscriptionComponentSubscription_2",
     "SubscriptionCreditCard",
@@ -1623,6 +1617,7 @@ __getattr__, __dir__ = lazy_exports(
         "ComponentPricePointError1": ".schemas.component_price_point_error1",
         "ComponentPricePointErrorItem": ".schemas.component_price_point_error_item",
         "ComponentPricePointItem": ".schemas.component_price_point_item",
+        "ComponentPricePointItemSecondaryPricing": ".schemas.component_price_point_item_secondary_pricing",
         "ComponentPricePointsresponse": ".schemas.component_price_pointsresponse",
         "CompoundingStrategy": ".schemas.compounding_strategy",
         "ConsolidatedInvoice": ".schemas.consolidated_invoice",
@@ -1783,14 +1778,11 @@ __getattr__, __dir__ = lazy_exports(
         "ErrorListResponse1": ".schemas.error_list_response1",
         "ErrorStringMapResponse1": ".schemas.error_string_map_response1",
         "Errors": ".schemas.errors",
-        "Errors1": ".schemas.errors1",
         "EventBasedBillingListSegmentsErrors1": ".schemas.event_based_billing_list_segments_errors1",
-        "EventBasedBillingSegment": ".schemas.event_based_billing_segment",
-        "EventBasedBillingSegmentError": ".schemas.event_based_billing_segment_error",
-        "EventBasedBillingSegmentErrors": ".schemas.event_based_billing_segment_errors",
-        "EventBasedBillingSegmentSingleError": ".schemas.event_based_billing_segment_single_error",
-        "EventBasedBillingSegmentWriteErrorResponse": ".schemas.event_based_billing_segment_write_error_response",
-        "EventBasedBillingSegmentWriteErrorResponseErrors": ".schemas.event_based_billing_segment_write_error_response_errors",
+        "EventBasedBillingListSegmentsErrors1Errors": ".schemas.event_based_billing_list_segments_errors1_errors",
+        "EventBasedBillingSegment1": ".schemas.event_based_billing_segment1",
+        "EventBasedBillingSegmentErrorDetails": ".schemas.event_based_billing_segment_error_details",
+        "EventBasedBillingSegmentWriteErrorResponse1": ".schemas.event_based_billing_segment_write_error_response1",
         "ExpirationIntervalUnit": ".schemas.expiration_interval_unit",
         "FailedPaymentAction": ".schemas.failed_payment_action",
         "FailedPaymentEvent": ".schemas.failed_payment_event",
@@ -1820,8 +1812,6 @@ __getattr__, __dir__ = lazy_exports(
         "GroupTarget": ".schemas.group_target",
         "GroupTargetType": ".schemas.group_target_type",
         "GroupType": ".schemas.group_type",
-        "HybridComponentPricePointItem": ".schemas.hybrid_component_price_point_item",
-        "HybridComponentPricePointItemSecondaryPricing": ".schemas.hybrid_component_price_point_item_secondary_pricing",
         "IncludeNotNull": ".schemas.include_not_null",
         "IncludeNullOrNotNull": ".schemas.include_null_or_not_null",
         "IncludeOption": ".schemas.include_option",
@@ -2058,7 +2048,9 @@ __getattr__, __dir__ = lazy_exports(
         "ScheduledRenewalProductPricePoint": ".schemas.scheduled_renewal_product_price_point",
         "ScheduledRenewalUpdateRequest": ".schemas.scheduled_renewal_update_request",
         "SecondaryPricing": ".schemas.secondary_pricing",
-        "SegmentPricePointErrors": ".schemas.segment_price_point_errors",
+        "SegmentPricePointErrorDetails": ".schemas.segment_price_point_error_details",
+        "SegmentPricePointErrors1": ".schemas.segment_price_point_errors1",
+        "SegmentPricePointErrors1Errors": ".schemas.segment_price_point_errors1_errors",
         "SendEmail": ".schemas.send_email",
         "SendInvoiceRequest": ".schemas.send_invoice_request",
         "ServiceCredit": ".schemas.service_credit",
@@ -2082,7 +2074,6 @@ __getattr__, __dir__ = lazy_exports(
         "SubscriptionAddCouponError1": ".schemas.subscription_add_coupon_error1",
         "SubscriptionComponentAllocationError1": ".schemas.subscription_component_allocation_error1",
         "SubscriptionComponentAllocationErrorItem": ".schemas.subscription_component_allocation_error_item",
-        "SubscriptionComponentCustomPrice": ".schemas.subscription_component_custom_price",
         "SubscriptionComponentCustomPriceSegment": ".schemas.subscription_component_custom_price_segment",
         "SubscriptionComponentSubscription_2": ".schemas.subscription_component_subscription_2",
         "SubscriptionCreditCard": ".schemas.subscription_credit_card",

@@ -11,6 +11,10 @@ __all__ = ["ComponentCurrencyPrice"]
 
 class ComponentCurrencyPrice(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
+
+    # The ID of the stored currency price. This is `null` when the price point uses the site
+    # exchange rate (`use_site_exchange_rate: true`), because the price is calculated from the
+    # rate and is not stored.
     id: int | None = None
     currency: str | None = None
     price: str | None = None

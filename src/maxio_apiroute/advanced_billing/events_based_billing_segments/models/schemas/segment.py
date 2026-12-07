@@ -8,6 +8,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
+from ....models.schemas.component_currency_price import ComponentCurrencyPrice
 from .segment_price import SegmentPrice
 
 __all__ = ["Segment"]
@@ -27,3 +28,8 @@ class Segment(BaseModel):
     created_at: str | None = None
     updated_at: str | None = None
     prices: list[SegmentPrice] | None = None
+
+    # Prices of the segment in the site's non-primary currencies, one entry for each price and
+    # currency. This field is present only when the request includes `currency_prices=true`. If
+    # the price point uses the site exchange rate, the prices are calculated from the current
+    currency_prices: list[ComponentCurrencyPrice] | None = None

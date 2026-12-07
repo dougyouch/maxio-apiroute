@@ -23,6 +23,7 @@ class ComponentPricePointsSection(Section):
     """
 
     compile_routes = "lazy"
+    query_format = "nested"
     inherit = ("headers", "query_params", "retries", "timeout")
 
     models: ComponentPricePointsModels = lazy(".models.client", "ComponentPricePointsModels")

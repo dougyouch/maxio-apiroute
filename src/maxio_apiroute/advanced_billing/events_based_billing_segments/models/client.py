@@ -32,6 +32,7 @@ class EventsBasedBillingSegmentsModels(TypedClient):
         page: int | None = None,
         per_page: int | None = None,
         filter: EventsBasedBillingSegmentsListSegmentsForPricePointFilter | None = None,
+        currency_prices: bool | None = None,
     ) -> ListSegmentsResponse:
         """listSegmentsForPricePoint"""
         return self._call(
@@ -42,6 +43,7 @@ class EventsBasedBillingSegmentsModels(TypedClient):
             page=page,
             per_page=per_page,
             filter=filter,
+            currency_prices=currency_prices,
         )
 
     def list_segments_for_price_point_all(
@@ -52,6 +54,7 @@ class EventsBasedBillingSegmentsModels(TypedClient):
         page: int | None = None,
         per_page: int | None = None,
         filter: EventsBasedBillingSegmentsListSegmentsForPricePointFilter | None = None,
+        currency_prices: bool | None = None,
     ) -> Iterator[Segment]:
         """listSegmentsForPricePoint"""
         return self._paginate(
@@ -62,6 +65,7 @@ class EventsBasedBillingSegmentsModels(TypedClient):
             page=page,
             per_page=per_page,
             filter=filter,
+            currency_prices=currency_prices,
         )
 
     def create_segment(

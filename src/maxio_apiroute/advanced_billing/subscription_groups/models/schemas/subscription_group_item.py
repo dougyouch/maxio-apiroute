@@ -13,6 +13,10 @@ class SubscriptionGroupItem(BaseModel):
     model_config = ConfigDict(defer_build=True, populate_by_name=True, protected_namespaces=())
     id: int | None = None
     reference: str | None = None
+
+    # The ID of the customer the subscription belongs to. This is the payer unless the signup
+    # request named another customer for the subscription.
+    customer_id: int | None = None
     product_id: int | None = None
     product_handle: str | None = None
     product_price_point_id: int | None = None

@@ -24,6 +24,7 @@ class EventsBasedBillingSegmentsSection(Section):
     """
 
     compile_routes = "lazy"
+    query_format = "nested"
     inherit = ("headers", "query_params", "retries", "timeout")
 
     models: EventsBasedBillingSegmentsModels = lazy(
@@ -43,6 +44,7 @@ class EventsBasedBillingSegmentsSection(Section):
         page: Annotated[int | None, Query("page")] = None,
         per_page: Annotated[int | None, Query("per_page")] = None,
         filter: Annotated[Any, Query("filter")] = None,
+        currency_prices: Annotated[bool | None, Query("currency_prices")] = None,
     ) -> dict[str, Any]:
         """listSegmentsForPricePoint"""
         ...
@@ -61,6 +63,7 @@ class EventsBasedBillingSegmentsSection(Section):
         page: Annotated[int | None, Query("page")] = None,
         per_page: Annotated[int | None, Query("per_page")] = None,
         filter: Annotated[Any, Query("filter")] = None,
+        currency_prices: Annotated[bool | None, Query("currency_prices")] = None,
     ) -> Iterator[dict[str, Any]]:
         """listSegmentsForPricePoint
 
