@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.1](https://github.com/dougyouch/maxio-apiroute/compare/v0.2.0...v0.2.1) (2026-12-15)
+
+### Fixes
+
+- fix(codegen): regenerate clients with apiroute 2.10.1 (8f407d4)
+
 ## [0.2.0](https://github.com/dougyouch/maxio-apiroute/compare/v0.1.3...v0.2.0) (2026-12-07)
 
 ### Features
